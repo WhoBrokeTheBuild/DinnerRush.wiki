@@ -4,6 +4,8 @@
 
 ### Program
 
+#### Methods
+
 The singleton class to manage the programs startup, shutdown, and running loop.
 
 ```public static Program* Inst()```
@@ -45,6 +47,8 @@ Sets the target FPS rate. Example ```setTargetFPS(60.0)```
 ```public double getCurrentFPS()```
 
 Gets the current FPS rate, hopefully what was set with setTargetFPS()
+
+#### Members
 
 ```public DataLoader* getDataLoader()```
 
