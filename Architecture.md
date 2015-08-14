@@ -42,6 +42,10 @@ Clears the buffer to the background color, then calls the render functions of th
 
 Sets the target FPS rate. Example ```setTargetFPS(60.0)```
 
+```public double getCurrentFPS()```
+
+Gets the current FPS rate, hopefully what was set with setTargetFPS()
+
 ```public DataLoader* getDataLoader()```
 
 Get the DataLoader instance.
@@ -53,6 +57,30 @@ Get the current SDL_Window pointer.
 ```public SDL_Renderer* getSDLRenderer()```
 
 Get the current SDL_Renderer pointer.
+
+```private static Program* sp_Instance```
+
+The static Program instance, referenced by Inst()
+
+```private double m_TargetFPS```
+
+The target FPS rate, changed by setTargetFPS()
+
+```private double m_CurrentFPS```
+
+The current FPS rate, updated by the loop within run() and available within the TimeInfo object.
+
+```private double m_UpdateInterval```
+
+The minimum amount of time, in milliseconds, between each render() call.
+
+```private DataLoader* mp_DataLoader```
+
+The DataLoader instance, accessed by getDataLoader().
+
+```private InputManager* mp_InputManager```
+
+The InputManager instance, accessed by getInputManager().
 
 ---
 
