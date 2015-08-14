@@ -92,8 +92,6 @@ The InputManager instance, accessed by getInputManager().
 
 ## Memory
 
----
-
 ### MemoryTracker
 
 The static class that tracks all memory allocations and can print the current allocations, used to find memory leaks. The only allocations that are tracked are TrackedObject's allocated with the ```New``` operator (instead of the ```new``` operator) when running in debug mode.
@@ -189,3 +187,13 @@ This is the new operator to use on TrackedObject in order for it to be tracked b
 ---
 
 ## Utility
+
+### Benchmarking Macros
+
+```#define BENCH_START() ...```
+
+Used at the beginning of a function to initialize benchmarking. Only defined in debug mode.
+
+```#define BENCH_PRINT(FUNC_NAME) ...```
+
+Used at the end of a function to conclude benchmarking and print the results with the function name provided.
