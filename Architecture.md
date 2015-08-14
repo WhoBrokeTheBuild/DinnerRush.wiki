@@ -2,11 +2,11 @@
 
 ## Core
 
-### Program
-
-#### Methods
+### Program :: TrackedObject
 
 The singleton class to manage the programs startup, shutdown, and running loop.
+
+#### Methods
 
 ```public static Program* Inst()```
 
@@ -42,7 +42,9 @@ Clears the buffer to the background color, then calls the render functions of th
 
 ```public void setTargetFPS(double fps)```
 
-Sets the target FPS rate. Example ```setTargetFPS(60.0)```
+Sets the target FPS rate. 
+
+Example: ```setTargetFPS(60.0)```
 
 ```public double getCurrentFPS()```
 
@@ -94,9 +96,53 @@ The InputManager instance, accessed by getInputManager().
 
 ### MemoryTracker
 
+The static class that tracks all memory allocations and can print the current allocations, used to find memory leaks. The only allocations that are tracked are TrackedObject's allocated with the ```New``` operator (instead of the ```new``` operator) when running in debug mode.
+
+#### Methods
+
+```public static void init()```
+
+Initializes the memory tracker.
+
+```public static void term()```
+
+Clears the allocation lists.
+
+```public static void addAllocation(TrackedObject* object, size_t size, uint line, string filename)```
+
+Adds an allocation record to the list to be tracked. This is called by the special ```new()``` function from a TrackedObject with the magic constants for the current line and file number passed in.
+
+```public static void removeAllocation(TrackedObject* object)```
+
+Removes an allocation record from the list. This is called by the special ```delete()``` function from a TrackedObject.
+
+```public static uint getAllocationCount()```
+
+Returns the size of the allocation list.
+
+```public static void printAllocations()```
+
+Prints a list of all allocations to the console. This uses the ```getClassName()``` function of the TrackedObject class, as well as the line and file of the allocation to provide a list of what was allocated and where it was allocated.
+
 ---
 
 ### TrackedObject
+
+An inheritable class that represents an object that can be tracked using the MemoryTracker.
+
+#### Methods
+
+```virtual string getClassName() const```
+
+A pure virtual function intended to be overridden by each class that inherits this one. It should simply return the name of the function as a string. 
+
+Example: getClassName() const { return "Class Name"; }
+
+#### Macros
+
+```#define New new(__LINE__, __FILE__)```
+
+This is the new operator to use on TrackedObject in order for it to be tracked by the MemoryTracker. This is only defined as such in debug mode, in release mode this is simply defined as the ```new``` operator, which will not invoke any memory tracking.
 
 ---
 
@@ -118,27 +164,27 @@ The InputManager instance, accessed by getInputManager().
 
 ---
 
-### Window
+### Window :: TrackedObject
 
 ---
 
-### Texture
+### Texture :: TrackedObject
 
 ---
 
-### TextBuffer
+### TextBuffer :: TrackedObject
 
 ---
 
-### Sprite?
+### Sprite? :: TrackedObject
 
 ---
 
-### Animation
+### Animation :: TrackedObject
 
 ---
 
-### AnimationSet
+### AnimationSet :: TrackedObject
 
 ---
 
