@@ -69,9 +69,7 @@ public double getCurrentFPS()
 ```
 
 Gets the current FPS rate, hopefully what was set with 
-```c++
-setTargetFPS()
-```
+```setTargetFPS()```
 
 #### Members
 
