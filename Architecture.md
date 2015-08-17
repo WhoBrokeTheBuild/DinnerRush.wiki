@@ -137,37 +137,37 @@ The static class that tracks all memory allocations and can print the current al
 #### Methods
 
 ```c++
-public static void init()
+public static void Init()
 ```
 
 Initializes the memory tracker.
 
 ```c++
-public static void term()
+public static void Term()
 ```
 
 Clears the allocation lists.
 
 ```c++
-public static void addAllocation(TrackedObject* object, size_t size, uint line, string filename)
+public static void AddAllocation(TrackedObject* object, size_t size, uint line, string filename)
 ```
 
 Adds an allocation record to the list to be tracked. This is called by the special ```new()``` function from a TrackedObject with the magic constants for the current line and file number passed in.
 
 ```c++
-public static void removeAllocation(TrackedObject* object)
+public static void RemoveAllocation(TrackedObject* object)
 ```
 
 Removes an allocation record from the list. This is called by the special ```delete()``` function from a TrackedObject.
 
 ```c++
-public static uint getAllocationCount()
+public static uint AllocationCount()
 ```
 
 Returns the size of the allocation list.
 
 ```c++
-public static void printAllocations()
+public static void PrintAllocations()
 ```
 
 Prints a list of all allocations to the console. This uses the ```getClassName()``` function of the TrackedObject class, as well as the line and file of the allocation to provide a list of what was allocated and where it was allocated.
